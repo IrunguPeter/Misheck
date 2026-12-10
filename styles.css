@@ -259,3 +259,146 @@ em { color: var(--red); font-style: normal; }
   .hero-visual,
   .hero-line { opacity: 1; transform: none; }
 }
+
+/* ===================================================================== */
+/* NEW SWISS MODERNIST STYLES (from provided design)                    */
+/* ===================================================================== */
+
+/* Typography utilities */
+.micro-label {
+  font-size: 0.68rem;
+  line-height: 1.2;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.display-headline {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  letter-spacing: -0.035em;
+}
+
+/* Badge rotation animation */
+@keyframes slowFloat {
+  0%, 100% { transform: rotate(12deg) translateY(0px); }
+  50% { transform: rotate(14deg) translateY(-4px); }
+}
+
+.badge-rotate {
+  animation: slowFloat 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .badge-rotate {
+    animation: none;
+  }
+}
+
+/* Reveal animation on scroll */
+.reveal-item {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Focus cards (Section 02) */
+.focus-card {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, transform 0.25s ease, box-shadow 0.3s ease;
+}
+
+.focus-card.active-card {
+  background-color: #DF3B34;
+  color: #FFFFFF;
+  border-color: #DF3B34;
+}
+
+.focus-card.inactive-card {
+  background-color: #FFFFFF;
+  color: #1B1B1B;
+  border-color: #E0DDD6;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .focus-card.inactive-card:hover {
+    border-color: #DF3B34;
+    transform: translateY(-2px);
+  }
+}
+
+.focus-card .card-watermark {
+  transition: opacity 0.3s ease;
+}
+
+.focus-card .card-desc {
+  transition: opacity 0.3s ease;
+}
+
+.focus-card .card-tag {
+  transition: border-color 0.3s ease;
+}
+
+/* Tool rows accordion (Section 03) */
+.tool-detail {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease, margin-top 0.25s ease;
+  opacity: 0;
+}
+
+.tool-row.is-open .tool-detail {
+  max-height: 120px;
+  opacity: 1;
+  margin-top: 0.65rem;
+}
+
+/* Blueprint grid pattern overlay */
+.blueprint-grid {
+  background-image: 
+    linear-gradient(to right, rgba(27, 27, 27, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(27, 27, 27, 0.06) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Mobile menu transition */
+#mobile-menu {
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+}
+
+/* Focus states for interactive elements */
+.focus-card:focus-visible,
+.tool-row:focus-visible,
+.mobile-nav-link:focus-visible,
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #1B1B1B;
+  outline-offset: 2px;
+}
+
+.focus-card.active-card:focus-visible {
+  outline-color: #FFFFFF;
+}
+
+/* Card tag active state transitions */
+.focus-card.active-card .card-tag {
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.focus-card.inactive-card .card-tag {
+  border-color: #E0DDD6;
+}
+
+/* Smooth scroll behavior for anchor links */
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

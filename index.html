@@ -1,177 +1,568 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Misheck Munene — civil engineering portfolio focused on practical design, structural BIM, surveying, and delivery." />
-    <meta name="theme-color" content="#f3f0e8" />
-    <title>Misheck Munene — Civil Engineering Portfolio</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/styles.css" />
-  </head>
-  <body>
-    <a class="skip-link" href="#main-content">Skip to content</a>
-    <header class="site-header" data-header>
-      <div class="container header-inner">
-        <a class="wordmark" href="#top" aria-label="Misheck Munene home">
-          <span>Misheck</span><b>///</b><span>Munene</span>
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Misheck Munene — Civil Engineering &amp; Structural BIM</title>
+  <meta name="description" content="Civil engineering undergraduate with practical skills in Revit, structural BIM, engineering surveying and civil infrastructure support." />
+
+  <!-- Google Fonts: Inter & Plus Jakarta Sans for clean grotesque typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'swiss-bg': '#F4F2EE',
+            'swiss-red': '#DF3B34',
+            'swiss-red-hover': '#C82F29',
+            'swiss-dark': '#1B1B1B',
+            'swiss-sage': '#CBD5CC',
+            'swiss-border-light': '#E0DDD6',
+            'swiss-border-dark': '#333333',
+            'swiss-border-sage': '#B5C1B7',
+          },
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+          letterSpacing: {
+            'micro': '0.12em',
+            'tight-display': '-0.035em',
+          }
+        }
+      }
+    };
+  </script>
+
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body class="bg-swiss-bg text-swiss-dark selection:bg-swiss-red selection:text-white overflow-x-hidden">
+
+  <!-- ===================================================================== -->
+  <!-- TOP NAVIGATION BAR                                                    -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-50 bg-swiss-bg/95 backdrop-blur-sm border-b border-swiss-border-light" data-header>
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 lg:px-12 h-16 sm:h-20 flex items-center justify-between">
+      
+      <!-- Brand Wordmark: MISHECK // MUNENE -->
+      <a href="#top" class="inline-flex items-center gap-1.5 text-sm sm:text-base font-extrabold tracking-tight text-swiss-dark uppercase group focus:outline-none">
+        <span>MISHECK</span>
+        <!-- Stylized red double-slash geometric divider -->
+        <span class="inline-flex items-center text-swiss-red font-black tracking-tighter mx-0.5 transition-transform duration-300 group-hover:skew-x-[-8deg]" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M5.5 2L2 14H4.4L7.9 2H5.5Z" fill="#DF3B34"/>
+            <path d="M11.6 2L8.1 14H10.5L14 2H11.6Z" fill="#DF3B34"/>
+          </svg>
+        </span>
+        <span>MUNENE</span>
+      </a>
+
+      <!-- Center Nav Links -->
+      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-8 lg:gap-10">
+        <a href="#about" class="text-xs font-medium text-swiss-dark/75 hover:text-swiss-dark transition-colors">About</a>
+        <a href="#focus" class="text-xs font-medium text-swiss-dark/75 hover:text-swiss-dark transition-colors">Focus</a>
+        <a href="#journey" class="text-xs font-medium text-swiss-dark/75 hover:text-swiss-dark transition-colors">Journey</a>
+        <a href="#contact" class="text-xs font-medium text-swiss-dark/75 hover:text-swiss-dark transition-colors">Contact</a>
+      </nav>
+
+      <!-- Right CTA Pill Button & Mobile Menu Trigger -->
+      <div class="flex items-center gap-3">
+        <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-2 bg-swiss-dark hover:bg-swiss-red text-white text-xs font-semibold px-4 sm:px-5 py-2.5 rounded-full transition-colors duration-200 shadow-sm">
+          <span>View LinkedIn</span>
+          <span aria-hidden="true">&rarr;</span>
         </a>
-        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
-          <span class="menu-toggle-label">Menu</span>
-          <span class="menu-icon" aria-hidden="true"><i></i><i></i></span>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" aria-expanded="false"
+                class="md:hidden p-2 rounded border border-swiss-border-light text-swiss-dark hover:border-swiss-dark transition-colors">
+          <svg id="menu-icon-open" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+          <svg id="menu-icon-close" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
         </button>
-        <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
-          <a href="#about">About</a>
-          <a href="#capabilities">Focus</a>
-          <a href="#milestones">Journey</a>
-          <a href="#contact">Contact</a>
-          <a class="nav-cta" href="https://www.linkedin.com/" target="_blank" rel="noreferrer">View LinkedIn <span aria-hidden="true">↗</span></a>
-        </nav>
       </div>
-    </header>
+    </div>
 
-    <main id="main-content">
-      <section class="hero" id="top" aria-labelledby="hero-title">
-        <div class="container hero-grid">
-          <div class="hero-copy reveal">
-            <p class="eyebrow">Civil engineering undergraduate · Nairobi, Kenya</p>
-            <h1 id="hero-title">Designing a<br />more <em>solid</em><br />future.</h1>
-            <p class="hero-intro">Practical civil engineering, structural BIM, and site thinking — shaped by curiosity and built for real-world delivery.</p>
-            <div class="hero-actions">
-              <a class="button button-primary" href="#contact">Get to know me <span aria-hidden="true">↗</span></a>
-              <a class="button button-ghost" href="#capabilities">Scroll to explore <span aria-hidden="true">↓</span></a>
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-swiss-border-light bg-swiss-bg px-5 py-4">
+      <nav class="flex flex-col space-y-3">
+        <a href="#about" class="mobile-nav-link text-sm font-medium text-swiss-dark/80 hover:text-swiss-red py-1">About</a>
+        <a href="#focus" class="mobile-nav-link text-sm font-medium text-swiss-dark/80 hover:text-swiss-red py-1">Focus</a>
+        <a href="#journey" class="mobile-nav-link text-sm font-medium text-swiss-dark/80 hover:text-swiss-red py-1">Journey</a>
+        <a href="#contact" class="mobile-nav-link text-sm font-medium text-swiss-dark/80 hover:text-swiss-red py-1">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ===================================================================== -->
+    <!-- HERO SECTION                                                          -->
+    <!-- ===================================================================== -->
+    <section class="bg-swiss-bg pt-12 pb-16 sm:pt-16 sm:pb-24 lg:pt-20 lg:pb-28">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 lg:px-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          
+          <!-- Left Column (Typography & CTAs) -->
+          <div class="lg:col-span-6 xl:col-span-6 reveal-item">
+            <p class="micro-label text-swiss-red mb-5">
+              CIVIL ENGINEERING UNDERGRADUATE &mdash; NAIROBI, KENYA
+            </p>
+
+            <h1 class="display-headline text-4xl sm:text-5xl lg:text-[3.65rem] font-extrabold text-swiss-dark leading-[1.06] mb-6">
+              Designing a more <span class="text-swiss-red">solid</span> future.
+            </h1>
+
+            <p class="text-sm sm:text-base text-swiss-dark/75 leading-relaxed max-w-md mb-8">
+              Civil engineering undergraduate with practical skills in Revit, structural BIM, engineering surveying and civil infrastructure support.
+            </p>
+
+            <!-- Button Row -->
+            <div class="flex flex-wrap items-center gap-3.5 mb-5">
+              <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center justify-center gap-2 bg-swiss-red hover:bg-swiss-red-hover text-white text-xs font-semibold tracking-wide uppercase px-5 py-3.5 rounded-[3px] transition-colors duration-200">
+                <span>View LinkedIn</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+
+              <a href="#about"
+                 class="inline-flex items-center justify-center gap-2 bg-transparent hover:bg-swiss-dark hover:text-white text-swiss-dark border border-swiss-dark/30 hover:border-swiss-dark text-xs font-semibold tracking-wide uppercase px-5 py-3.5 rounded-[3px] transition-colors duration-200">
+                <span>Scroll to explore</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
             </div>
-            <p class="hero-meta">Multimedia University of Kenya <span>·</span> Class of 2026 <span>·</span> Available for collaboration</p>
+
+            <!-- Small Muted Caption Below Buttons -->
+            <p class="text-[11px] text-swiss-dark/50 tracking-normal">
+              Currently open to entry-level, site, CAD/BIM and graduate opportunities.
+            </p>
           </div>
-          <div class="hero-visual reveal reveal-delay">
-            <div class="hero-image-wrap">
-              <img src="/mk.jpeg" alt="" />
-              <div class="image-note">Field-ready<br />mindset</div>
-              <div class="image-caption">Misheck Munene <span>2026</span></div>
+
+          <!-- Right Column (Portrait Frame & Overlapping Red Circular Badge) -->
+          <div class="lg:col-span-6 xl:col-span-6 relative reveal-item">
+            <div class="relative max-w-md mx-auto lg:ml-auto lg:mr-0">
+              
+              <!-- Overlapping Circular Red Badge in Top-Right Corner -->
+              <div class="badge-rotate absolute -top-5 -right-3 sm:-top-6 sm:-right-6 z-20 w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-swiss-red text-white shadow-lg flex flex-col items-center justify-center text-center p-2 border-2 border-swiss-bg select-none">
+                <span class="text-[9px] sm:text-[10px] font-extrabold uppercase tracking-wider leading-tight">
+                  OPEN TO<br/>WORK / ROLES
+                </span>
+              </div>
+
+              <!-- Crisp Architectural Portrait Container -->
+              <div class="relative overflow-hidden rounded-[4px] border border-swiss-border-light bg-[#E6E2DA] aspect-[4/4.6] shadow-sm blueprint-grid">
+                <img
+                  src="/mk.jpeg"
+                  alt=""
+                  class="w-full h-full object-cover object-top"
+                  onerror="this.onerror=null; this.src='https://placehold.co/800x920/E6E2DA/1B1B1B?text=MISHECK+MUNENE%0ACivil+Engineering';"
+                />
+                <!-- Subtle bottom-left architectural caption tag inside photo frame -->
+                <div class="absolute bottom-3 left-3 bg-swiss-dark/80 backdrop-blur-xs text-white/90 text-[10px] font-medium tracking-wider uppercase px-2.5 py-1 rounded-[2px]">
+                  MMU &bull; CIVIL ENG &rsquo;27
+                </div>
+              </div>
+
             </div>
-            <div class="orbit-label">Build better<br /><strong>from the ground up.</strong></div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 01 — ABOUT / POINT OF VIEW                                    -->
+    <!-- ===================================================================== -->
+    <section id="about" class="bg-swiss-dark text-white py-20 sm:py-24 lg:py-28 border-t border-swiss-border-dark">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 lg:px-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-0 items-start reveal-item">
+          
+          <!-- Left Column -->
+          <div class="lg:col-span-5 lg:pr-12">
+            <p class="micro-label text-swiss-red mb-4">
+              01 / A CLEAR POINT OF VIEW
+            </p>
+            <h2 class="display-headline text-3xl sm:text-4xl lg:text-[2.6rem] font-extrabold leading-[1.12] text-white">
+              Good engineering starts with <span class="text-swiss-red">curiosity.</span>
+            </h2>
+          </div>
+
+          <!-- Right Column separated by subtle vertical hairline divider on desktop -->
+          <div class="lg:col-span-7 lg:pl-12 lg:border-l lg:border-swiss-border-dark space-y-5">
+            <p class="text-sm sm:text-base text-white/85 leading-relaxed">
+              I'm Misheck, a Civil Engineering undergraduate at Multimedia University of Kenya. I'm building practical fluency in Autodesk Revit, structural modelling, detailing and BIM workflows.
+            </p>
+            <p class="text-sm sm:text-base text-white/85 leading-relaxed">
+              I care about how better digital coordination can help teams design, document and deliver the built environment with more clarity.
+            </p>
+            <p class="text-xs text-white/45 leading-relaxed pt-2 border-t border-swiss-border-dark/60">
+              Currently seeking graduate, trainee or junior roles in civil engineering, structural BIM, CAD drafting, site engineering or surveying operations.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 02 — FOCUS / WHAT I BRING                                     -->
+    <!-- ===================================================================== -->
+    <section id="focus" class="bg-swiss-bg py-20 sm:py-24 lg:py-28 border-t border-swiss-border-light">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 lg:px-12">
+        
+        <!-- Header Row (Two Columns) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-end mb-12 sm:mb-14 reveal-item">
+          <div class="lg:col-span-6">
+            <p class="micro-label text-swiss-red mb-3">
+              02 / WHAT I BRING
+            </p>
+            <h2 class="display-headline text-3xl sm:text-4xl font-extrabold text-swiss-dark leading-[1.1]">
+              Useful skills.<br class="hidden sm:inline" /> Real context.
+            </h2>
+          </div>
+          <div class="lg:col-span-6 lg:pb-1">
+            <p class="text-xs sm:text-sm text-swiss-dark/70 leading-relaxed max-w-md lg:ml-auto">
+              A clear view of the work Misheck can support today, plus the areas he is actively developing through study and field exposure.
+            </p>
           </div>
         </div>
-        <div class="hero-line" aria-hidden="true"><span></span></div>
-      </section>
 
-      <section class="statement" id="about" aria-labelledby="statement-title">
-        <div class="container statement-grid">
-          <div class="reveal">
-            <p class="eyebrow eyebrow-light">01 / A clear point of view</p>
-            <h2 id="statement-title">Good engineering<br />starts with <em>curiosity.</em></h2>
-          </div>
-          <div class="statement-copy reveal reveal-delay">
-            <p>I’m Misheck, a civil engineering undergraduate at Multimedia University of Kenya. I’m building practical fluency in Autodesk Revit, structural modelling, detailing, and BIM workflows.</p>
-            <p>I care about how better digital coordination can help teams design, document, and deliver the built environment with more clarity.</p>
-            <p class="tiny-note">Currently developing a stronger foundation across structural modelling, site engineering, and project documentation.</p>
-          </div>
-        </div>
-      </section>
-
-      <section class="capabilities section-light" id="capabilities" aria-labelledby="capabilities-title">
-        <div class="container">
-          <div class="section-heading split-heading reveal">
-            <div>
-              <p class="eyebrow">02 / What I can be</p>
-              <h2 id="capabilities-title">Useful skills.<br /><span>Real context.</span></h2>
+        <!-- 3-Column Interactive Card Grid -->
+        <div id="focus-cards-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 reveal-item">
+          
+          <!-- Card 01 (Default Active Red #DF3B34) -->
+          <article data-card="1" tabindex="0" role="button" aria-pressed="true"
+                   class="focus-card active-card relative rounded-[4px] border p-7 sm:p-8 flex flex-col justify-between min-h-[260px] sm:min-h-[285px] cursor-pointer focus:outline-none focus:ring-2 focus:ring-swiss-dark">
+            <!-- Top Row with Large Faint Watermark -->
+            <div class="flex items-start justify-between mb-6">
+              <span class="card-watermark display-headline text-4xl sm:text-5xl font-extrabold leading-none ml-auto opacity-25 select-none">
+                01
+              </span>
             </div>
-            <p class="heading-note">A clear view of the work Misheck can support today: from early ideas in a tidy developing project through study and field exposure.</p>
-          </div>
-          <div class="capability-grid">
-            <article class="capability-card capability-card-featured reveal">
-              <div class="card-number">01</div>
-              <p class="card-kicker">Core capability</p>
-              <h3>Model &amp; detail</h3>
-              <p>Support structural modelling, reinforcement, documentation, and detail coordination in Autodesk Revit.</p>
-              <div class="chip-row"><span>Revit</span><span>Structure BIM</span><span>Detailing</span></div>
-            </article>
-            <article class="capability-card reveal reveal-delay-1">
-              <div class="card-number">02</div>
-              <p class="card-kicker">Field + data</p>
-              <h3>Survey &amp; set out</h3>
-              <p>Assist with site measurements, engineering surveying, topographic surveys, and setting-out activities.</p>
-              <div class="chip-row"><span>Site work</span><span>Surveying</span><span>Setting out</span></div>
-            </article>
-            <article class="capability-card reveal reveal-delay-2">
-              <div class="card-number">03</div>
-              <p class="card-kicker">Delivery mindset</p>
-              <h3>Understand delivery</h3>
-              <p>Bring a growing foundation in road construction, project coordination, tendering, contracts, and delivery.</p>
-              <div class="chip-row"><span>Delivery</span><span>Coordination</span><span>Docs</span></div>
-            </article>
-          </div>
-        </div>
-      </section>
 
-      <section class="tools section-sage" aria-labelledby="tools-title">
-        <div class="container tools-grid">
-          <div class="reveal">
-            <p class="eyebrow">03 / How I add value</p>
-            <h2 id="tools-title">Technical tools.<br /><span>Practical mindset.</span></h2>
-            <p class="tools-intro">Misheck combines a developing digital toolkit with field awareness: he can support the technical work, learn quickly on site, and communicate clearly with the wider project team.</p>
-          </div>
-          <div class="tool-list reveal reveal-delay">
-            <div class="tool-row"><span class="tool-index">01</span><strong>Revit &amp; Structural BIM</strong><span class="tool-note">Developing</span></div>
-            <div class="tool-row"><span class="tool-index">02</span><strong>Site Engineering</strong><span class="tool-note">Practical exposure</span></div>
-            <div class="tool-row"><span class="tool-index">03</span><strong>Topographic Surveys</strong><span class="tool-note">Working knowledge</span></div>
-            <div class="tool-row"><span class="tool-index">04</span><strong>AutoCAD &amp; Documentation</strong><span class="tool-note">Confident foundation</span></div>
-          </div>
-        </div>
-      </section>
-
-      <section class="milestones section-light" id="milestones" aria-labelledby="milestones-title">
-        <div class="container">
-          <div class="section-heading milestone-heading reveal">
-            <div>
-              <p class="eyebrow">04 / Selected milestones</p>
-              <h2 id="milestones-title">Early steps.<br /><span>Long runway.</span></h2>
+            <!-- Middle Content -->
+            <div class="mb-7">
+              <h3 class="display-headline text-xl font-bold mb-2.5">
+                Model &amp; detail
+              </h3>
+              <p class="card-desc text-xs sm:text-[13px] leading-relaxed opacity-90">
+                Support structural modelling, reinforcement detailing and clean BIM documentation in Autodesk Revit.
+              </p>
             </div>
-            <p class="heading-note">A foundation built through study, field exposure, and a willingness to take responsibility early.</p>
-          </div>
-          <div class="timeline">
-            <article class="timeline-item reveal">
-              <div class="timeline-date">July — August 2026 <span>· 2 months</span></div>
-              <h3>Industrial Attaché</h3>
-              <p class="timeline-place">Kenya Urban Roads Authority · Nairobi County</p>
-              <p>Developing an understanding of road construction standards, specifications, and industry best practices. Gaining practical experience in engineering surveying, including site measurements and setting out.</p>
-            </article>
-            <article class="timeline-item reveal reveal-delay-1">
-              <div class="timeline-date">September 2023 — April 2028</div>
-              <h3>Bachelor’s Degree, Civil Engineering</h3>
-              <p class="timeline-place">Multimedia University of Kenya</p>
-              <p>Building a broad engineering foundation while developing interest in structural design, infrastructure delivery, construction management, tendering, and contracts.</p>
-            </article>
-            <article class="timeline-item reveal">
-              <div class="timeline-date">2026</div>
-              <h3>Aspire Leaders Programme</h3>
-              <p class="timeline-place">Leadership &amp; development</p>
-              <p>Continuing to develop communication, collaboration, and perspective needed to contribute meaningfully beyond the technical work.</p>
-            </article>
-            <article class="timeline-item reveal reveal-delay-1">
-              <div class="timeline-date">2019 — 2022</div>
-              <h3>Kagumo High School</h3>
-              <p class="timeline-place">Secondary education</p>
-              <p>The foundation for a continued path into engineering, design, and infrastructure.</p>
-            </article>
-          </div>
-        </div>
-      </section>
 
-      <section class="contact" id="contact" aria-labelledby="contact-title">
-        <div class="container contact-inner">
-          <div class="contact-copy reveal">
-            <p class="eyebrow eyebrow-light">05 / Keep in touch</p>
-            <h2 id="contact-title">Let’s build<br />something <em>solid.</em></h2>
-            <p>Open to conversations, collaboration, and opportunities to grow in the AEC industry.</p>
-          </div>
-          <a class="button button-light reveal reveal-delay" href="https://www.linkedin.com/" target="_blank" rel="noreferrer">Connect on LinkedIn <span aria-hidden="true">↗</span></a>
+            <!-- Bottom Pill Tags -->
+            <div class="flex flex-wrap gap-2 pt-2">
+              <span class="card-tag text-[10px] font-bold tracking-wider uppercase px-2.5 py-1 rounded-[2px] border border-white/40">
+                REVIT
+              </span>
+              <span class="card-tag text-[10px] font-bold tracking-wider uppercase px-2.5 py-1 rounded-[2px] border border-white/40">
+                STRUCTURAL BIM
+              </span>
+              <span class="card-tag text-[10px] font-bold tracking-wider uppercase px-2.5 py-1 rounded-[2px] border border-white/40">
+                DETAILING
+              </span>
+            </div>
+          </article>
+
+          <!-- Card 02 (Crisp White #FFFFFF) -->
+          <article data-card="2" tabindex="0" role="button" aria-pressed="false"
+                   class="focus-card inactive-card relative rounded-[4px] border p-7 sm:p-8 flex flex-col justify-between min-h-[260px] sm:min-h-[285px] cursor-pointer focus:outline-none focus:ring-2 focus:ring-swiss-red">
+            <!-- Top Row with Large Faint Watermark -->
+            <div class="flex items-start justify-between mb-6">
+              <span class="card-watermark display-headline text-4xl sm:text-5xl font-extrabold leading-none ml-auto opacity-15 select-none">
+                02
+              </span>
+            </div>
+
+            <!-- Middle Content -->
+            <div class="mb-7">
+              <h3 class="display-headline text-xl font-bold mb-2.5">
+                Survey &amp; set out
+              </h3>
+              <p class="card-desc text-xs sm:text-[13px] leading-relaxed opacity-75">
+                Assist with site measurements, levelling, traversing, topographic sections and basic setting-out activities.
+              </p>
+            </div>
+
+            <!-- Bottom Pill Tags -->
+            <div class="flex flex-wrap gap-2 pt-2">
+              <span class="card-tag text-[10px] font-bold tracking-wider uppercase px-2.5 py-1 rounded-[2px] border border-swiss-border-light">
+                LEVELLING
+              </span>
+              <span class="card-tag text-[10px] font-bold tracking-wider uppercase px-2.5 py-1 rounded-[2px] border border-swiss-border-light">
+                TRAVERSE
+              </span>
+              <span class="card-tag text-[10px] font-bold tracking-wider uppercase px-2.5 py-1 rounded-[2px] border border-swiss-border-light">
+                SETTING OUT
+              </span>
+            </div>
+          </article>
+
+          <!-- Card 03 (Crisp White #FFFFFF) -->
+          <article data-card="3" tabindex="0" role="button" aria-pressed="false"
+                   class="focus-card inactive-card relative rounded-[4px] border p-7 sm:p-8 flex flex-col justify-between min-h-[260px] sm:min-h-[285px] cursor-pointer focus:outline-none focus:ring-2 focus:ring-swiss-red">
+            <!-- Top Row with Large Faint Watermark -->
+            <div class="flex items-start justify-between mb-6">
+              <span class="card-watermark display-headline text-4xl sm:text-5xl font-extrabold leading-none ml-auto opacity-15 select-none">
+                03
+              </span>
+            </div>
+
+            <!-- Middle Content -->
+            <div class="mb-7">
+              <h3 class="display-headline text-xl font-bold mb-2.5">
+                Understand delivery
+              </h3>
+              <p class="card-desc text-xs sm:text-[13px] leading-relaxed opacity-75">
+                Bring a growing foundation in construction project coordination, tendering, schedules and contracts.
+              </p>
+            </div>
+
+            <!-- Bottom Pill Tags -->
+            <div class="flex flex-wrap gap-2 pt-2">
+              <span class="card-tag text-[10px] font-bold tracking-wider uppercase px-2.5 py-1 rounded-[2px] border border-swiss-border-light">
+                BOQS
+              </span>
+              <span class="card-tag text-[10px] font-bold tracking-wider uppercase px-2.5 py-1 rounded-[2px] border border-swiss-border-light">
+                COORDINATION
+              </span>
+              <span class="card-tag text-[10px] font-bold tracking-wider uppercase px-2.5 py-1 rounded-[2px] border border-swiss-border-light">
+                SITE
+              </span>
+            </div>
+          </article>
+
         </div>
-        <div class="container contact-footer"><span>© <span data-year></span> Misheck Munene</span><span>Nairobi / Kenya</span></div>
-      </section>
-    </main>
-    <script src="/script.js"></script>
-  </body>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 03 — TECHNICAL TOOLS / HOW I ADD VALUE                        -->
+    <!-- ===================================================================== -->
+    <section class="bg-swiss-sage text-swiss-dark py-20 sm:py-24 lg:py-28 border-t border-swiss-border-sage">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 lg:px-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start reveal-item">
+          
+          <!-- Left Column -->
+          <div class="lg:col-span-5">
+            <p class="micro-label text-swiss-red mb-3">
+              03 / HOW I ADD VALUE
+            </p>
+            <h2 class="display-headline text-3xl sm:text-4xl font-extrabold text-swiss-dark leading-[1.1] mb-5">
+              Technical tools.<br />Practical mindset.
+            </h2>
+            <p class="text-xs sm:text-sm text-swiss-dark/75 leading-relaxed max-w-sm">
+              Misheck combines developing digital capability with field awareness so he can support the technical work, communicate clearly and contribute steadily with the wider project team.
+            </p>
+          </div>
+
+          <!-- Right Column: Structured List with Horizontal Hairline Dividers -->
+          <div class="lg:col-span-7 border-t border-swiss-border-sage">
+            
+            <!-- Row 1 -->
+            <div class="tool-row border-b border-swiss-border-sage py-5 cursor-pointer group select-none" tabindex="0" role="button" aria-expanded="false">
+              <div class="flex items-center justify-between gap-4">
+                <span class="display-headline text-sm sm:text-base font-bold text-swiss-dark group-hover:text-swiss-red transition-colors">
+                  Revit &amp; Structural BIM
+                </span>
+                <div class="flex items-center gap-3 shrink-0">
+                  <span class="text-xs font-extrabold text-swiss-red">01</span>
+                  <span class="text-[11px] font-medium text-swiss-dark/60">Core Tooling</span>
+                </div>
+              </div>
+              <div class="tool-detail text-xs text-swiss-dark/75 leading-relaxed pr-8">
+                3D structural framing, foundation &amp; column modelling, rebar detailing schedules, and coordinated construction sheets in Autodesk Revit.
+              </div>
+            </div>
+
+            <!-- Row 2 -->
+            <div class="tool-row border-b border-swiss-border-sage py-5 cursor-pointer group select-none" tabindex="0" role="button" aria-expanded="false">
+              <div class="flex items-center justify-between gap-4">
+                <span class="display-headline text-sm sm:text-base font-bold text-swiss-dark group-hover:text-swiss-red transition-colors">
+                  Site Engineering
+                </span>
+                <div class="flex items-center gap-3 shrink-0">
+                  <span class="text-xs font-extrabold text-swiss-red">02</span>
+                  <span class="text-[11px] font-medium text-swiss-dark/60">Field Execution</span>
+                </div>
+              </div>
+              <div class="tool-detail text-xs text-swiss-dark/75 leading-relaxed pr-8">
+                Quality verification against design drawings, daily site reporting, earthworks supervision, and contractor coordination on civil works.
+              </div>
+            </div>
+
+            <!-- Row 3 -->
+            <div class="tool-row border-b border-swiss-border-sage py-5 cursor-pointer group select-none" tabindex="0" role="button" aria-expanded="false">
+              <div class="flex items-center justify-between gap-4">
+                <span class="display-headline text-sm sm:text-base font-bold text-swiss-dark group-hover:text-swiss-red transition-colors">
+                  Topographic Surveys
+                </span>
+                <div class="flex items-center gap-3 shrink-0">
+                  <span class="text-xs font-extrabold text-swiss-red">03</span>
+                  <span class="text-[11px] font-medium text-swiss-dark/60">Levelling &amp; Control</span>
+                </div>
+              </div>
+              <div class="tool-detail text-xs text-swiss-dark/75 leading-relaxed pr-8">
+                Differential levelling, total station traversing, longitudinal/cross-section profiling, and accurate centreline setting out.
+              </div>
+            </div>
+
+            <!-- Row 4 -->
+            <div class="tool-row border-b border-swiss-border-sage py-5 cursor-pointer group select-none" tabindex="0" role="button" aria-expanded="false">
+              <div class="flex items-center justify-between gap-4">
+                <span class="display-headline text-sm sm:text-base font-bold text-swiss-dark group-hover:text-swiss-red transition-colors">
+                  AutoCAD &amp; Documentation
+                </span>
+                <div class="flex items-center gap-3 shrink-0">
+                  <span class="text-xs font-extrabold text-swiss-red">04</span>
+                  <span class="text-[11px] font-medium text-swiss-dark/60">2D Drafting &amp; CAD</span>
+                </div>
+              </div>
+              <div class="tool-detail text-xs text-swiss-dark/75 leading-relaxed pr-8">
+                Clean 2D civil &amp; structural general arrangement drawings, standard road cross-sections, layer management, and technical schedules.
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 04 — JOURNEY / SELECTED MILESTONES                            -->
+    <!-- ===================================================================== -->
+    <section id="journey" class="bg-swiss-bg py-20 sm:py-24 lg:py-28 border-t border-swiss-border-light">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 lg:px-12">
+        
+        <!-- Section Header -->
+        <div class="mb-12 sm:mb-14 reveal-item">
+          <p class="micro-label text-swiss-red mb-3">
+            04 / SELECTED MILESTONES
+          </p>
+          <h2 class="display-headline text-3xl sm:text-4xl font-extrabold text-swiss-dark leading-[1.1]">
+            Early steps.<br />Long runway.
+          </h2>
+        </div>
+
+        <!-- 2x2 Architectural Grid separated by crisp 1px horizontal and vertical hairline borders -->
+        <div class="grid grid-cols-1 md:grid-cols-2 border-t border-b border-swiss-border-light reveal-item">
+          
+          <!-- Top-Left Cell -->
+          <div class="py-8 sm:py-10 md:pr-10 border-b border-swiss-border-light">
+            <p class="micro-label text-swiss-red mb-3">
+              JULY &mdash; AUGUST 2025 &bull; 2 MONTHS
+            </p>
+            <h3 class="display-headline text-lg sm:text-xl font-bold text-swiss-dark mb-1">
+              Industrial Attachee
+            </h3>
+            <p class="text-xs font-medium text-swiss-dark/60 mb-4">
+              Kenya Urban Roads Authority &bull; Nairobi County
+            </p>
+            <p class="text-xs sm:text-[13px] text-swiss-dark/75 leading-relaxed">
+              Supported on-site road construction supervision, technical specifications and industry best practices. Gained practical experience in engineering surveying, including accurate measurements and setting out.
+            </p>
+          </div>
+
+          <!-- Top-Right Cell -->
+          <div class="py-8 sm:py-10 md:pl-10 md:border-l border-b border-swiss-border-light">
+            <p class="micro-label text-swiss-red mb-3">
+              SEPTEMBER 2022 &mdash; APRIL 2027
+            </p>
+            <h3 class="display-headline text-lg sm:text-xl font-bold text-swiss-dark mb-1">
+              Bachelor's Degree, Civil Engineering
+            </h3>
+            <p class="text-xs font-medium text-swiss-dark/60 mb-4">
+              Multimedia University of Kenya
+            </p>
+            <p class="text-xs sm:text-[13px] text-swiss-dark/75 leading-relaxed">
+              Building a broad engineering foundation with developing interest in structural design, infrastructure delivery, construction management, CAD/BIM and surveying.
+            </p>
+          </div>
+
+          <!-- Bottom-Left Cell -->
+          <div class="py-8 sm:py-10 md:pr-10 border-b md:border-b-0 border-swiss-border-light">
+            <p class="micro-label text-swiss-red mb-3">
+              2025
+            </p>
+            <h3 class="display-headline text-lg sm:text-xl font-bold text-swiss-dark mb-1">
+              Aspire Leaders Programme
+            </h3>
+            <p class="text-xs font-medium text-swiss-dark/60 mb-4">
+              Leadership &amp; Development
+            </p>
+            <p class="text-xs sm:text-[13px] text-swiss-dark/75 leading-relaxed">
+              Developing structured communication, collaborative and problem-solving skills to contribute responsibly beyond the technical work.
+            </p>
+          </div>
+
+          <!-- Bottom-Right Cell -->
+          <div class="py-8 sm:py-10 md:pl-10 md:border-l border-swiss-border-light">
+            <p class="micro-label text-swiss-red mb-3">
+              2018 &mdash; 2021
+            </p>
+            <h3 class="display-headline text-lg sm:text-xl font-bold text-swiss-dark mb-1">
+              Kagumo High School
+            </h3>
+            <p class="text-xs font-medium text-swiss-dark/60 mb-4">
+              Secondary Education
+            </p>
+            <p class="text-xs sm:text-[13px] text-swiss-dark/75 leading-relaxed">
+              The foundation for discipline in mathematics, engineering design and infrastructure.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 05 — FOOTER CTA BANNER                                        -->
+  <!-- ===================================================================== -->
+  <footer id="contact" class="bg-swiss-red text-white pt-16 sm:pt-20 lg:pt-24 pb-8">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 lg:px-12">
+      
+      <!-- Two-Column Main CTA -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-8 pb-14 sm:pb-16 reveal-item">
+        <div class="max-w-xl">
+          <p class="micro-label text-white/75 mb-3">
+            05 / NEXT STEP
+          </p>
+          <h2 class="display-headline text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white leading-[1.06] mb-4">
+            Let's build something solid.
+          </h2>
+          <p class="text-xs sm:text-sm text-white/90 leading-relaxed">
+            Open to conversations, roles and project opportunities across the AEC industry.
+          </p>
+        </div>
+
+        <div class="shrink-0">
+          <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center justify-center gap-2.5 bg-white hover:bg-swiss-bg text-swiss-dark text-xs font-bold px-6 py-4 rounded-[3px] shadow-sm transition-all duration-200 hover:-translate-y-0.5">
+            <span>Connect on LinkedIn</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Bottom Footer Bar Separated by Subtle Translucent White Border -->
+      <div class="pt-6 border-t border-white/20 flex flex-col sm:flex-row items-center justify-between gap-3 text-[10px] font-semibold tracking-widest uppercase text-white/75">
+        <span>&copy; <span data-year></span> MISHECK MUNENE</span>
+        <span>NAIROBI &bull; KENYA</span>
+      </div>
+
+    </div>
+  </footer>
+
+  <script src="/script.js"></script>
+</body>
 </html>
