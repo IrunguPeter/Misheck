@@ -27,7 +27,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 2. Interactive Focus Cards (Section 02)
+  // 2. Interactive Focus Cards (Section 02) - tap/click to activate
   const focusCards = document.querySelectorAll('.focus-card');
 
   function setActiveCard(selectedCard) {
@@ -81,7 +81,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 3. Interactive Technical Tools Rows (Section 03) - Accordion
+  // 3. Interactive Technical Tools Rows (Section 03) - Accordion tap/click
   const toolRows = document.querySelectorAll('.tool-row');
 
   toolRows.forEach(row => {
@@ -106,8 +106,22 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 4. IntersectionObserver for scroll reveals
-  const revealItems = document.querySelectorAll('.reveal-item, .focus-card, .tool-row, .milestone-cell, .section-header');
+  // 4. IntersectionObserver for scroll reveals - works on mobile and desktop
+  const revealSelectors = [
+    '.reveal-item',
+    '.focus-card',
+    '.tool-row',
+    '.milestone-cell',
+    '.section-header',
+    '.hero-copy',
+    '.hero-visual',
+    '.footer-copy',
+    '.footer-cta',
+    '.footer-bar > *',
+    '.footer-contact a'
+  ];
+
+  const revealItems = document.querySelectorAll(revealSelectors.join(', '));
 
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver((entries, obs) => {
@@ -130,7 +144,7 @@ document.addEventListener('DOMContentLoaded', () => {
     element.textContent = new Date().getFullYear();
   });
 
-  // 6. Header scroll effect (optional subtle shadow)
+  // 6. Header scroll effect (subtle shadow)
   const header = document.querySelector('.site-header');
   if (header) {
     let lastScroll = 0;
