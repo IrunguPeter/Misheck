@@ -2,31 +2,32 @@ document.addEventListener('DOMContentLoaded', () => {
   // 1. Mobile Navigation Toggle
   const mobileBtn = document.getElementById('mobile-menu-btn');
   const mobileMenu = document.getElementById('mobile-menu');
-  const iconOpen = document.getElementById('menu-icon-open');
-  const iconClose = document.getElementById('menu-icon-close');
   const mobileLinks = document.querySelectorAll('.mobile-nav-link');
 
   if (mobileBtn && mobileMenu) {
     mobileBtn.addEventListener('click', () => {
       const isHidden = mobileMenu.classList.contains('hidden');
       mobileMenu.classList.toggle('hidden', !isHidden);
-      iconOpen.classList.toggle('hidden', isHidden);
-      iconClose.classList.toggle('hidden', !isHidden);
       mobileBtn.setAttribute('aria-expanded', String(isHidden));
     });
 
     mobileLinks.forEach(link => {
       link.addEventListener('click', () => {
         mobileMenu.classList.add('hidden');
-        iconOpen.classList.remove('hidden');
-        iconClose.classList.add('hidden');
         mobileBtn.setAttribute('aria-expanded', 'false');
       });
+    });
+
+    // Close on outside click
+    document.addEventListener('click', (e) => {
+      if (!mobileMenu.contains(e.target) && !mobileBtn.contains(e.target)) {
+        mobileMenu.classList.add('hidden');
+        mobileBtn.setAttribute('aria-expanded', 'false');
+      }
     });
   }
 
   // 2. Interactive Focus Cards (Section 02)
-  // Keeps Card 01 highlighted by default, updates active card cleanly on click or keyboard selection
   const focusCards = document.querySelectorAll('.focus-card');
 
   function setActiveCard(selectedCard) {
@@ -41,32 +42,30 @@ document.addEventListener('DOMContentLoaded', () => {
         card.classList.add('active-card');
         card.setAttribute('aria-pressed', 'true');
         if (watermark) {
-          watermark.classList.remove('opacity-15');
-          watermark.classList.add('opacity-25');
+          watermark.style.opacity = '0.25';
+          watermark.style.color = '#fff';
+          watermark.style.transform = 'translateX(0)';
         }
         if (desc) {
-          desc.classList.remove('opacity-75');
-          desc.classList.add('opacity-90');
+          desc.style.opacity = '0.9';
         }
         tags.forEach(tag => {
-          tag.classList.remove('border-swiss-border-light');
-          tag.classList.add('border-white/40');
+          tag.style.borderColor = 'rgba(255,255,255,0.4)';
         });
       } else {
         card.classList.remove('active-card');
         card.classList.add('inactive-card');
         card.setAttribute('aria-pressed', 'false');
         if (watermark) {
-          watermark.classList.remove('opacity-25');
-          watermark.classList.add('opacity-15');
+          watermark.style.opacity = '0.1';
+          watermark.style.color = '';
+          watermark.style.transform = 'translateX(16px)';
         }
         if (desc) {
-          desc.classList.remove('opacity-90');
-          desc.classList.add('opacity-75');
+          desc.style.opacity = '0.75';
         }
         tags.forEach(tag => {
-          tag.classList.remove('border-white/40');
-          tag.classList.add('border-swiss-border-light');
+          tag.style.borderColor = 'var(--swiss-border-light)';
         });
       }
     });
@@ -82,8 +81,9 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 3. Interactive Technical Tools Rows (Section 03)
+  // 3. Interactive Technical Tools Rows (Section 03) - Accordion
   const toolRows = document.querySelectorAll('.tool-row');
+
   toolRows.forEach(row => {
     const toggleRow = () => {
       const currentlyOpen = row.classList.contains('is-open');
@@ -106,8 +106,9 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 4. IntersectionObserver for subtle Swiss grid entrance reveals
-  const revealItems = document.querySelectorAll('.reveal-item');
+  // 4. IntersectionObserver for scroll reveals
+  const revealItems = document.querySelectorAll('.reveal-item, .focus-card, .tool-row, .milestone-cell, .section-header');
+
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver((entries, obs) => {
       entries.forEach(entry => {
@@ -116,10 +117,11 @@ document.addEventListener('DOMContentLoaded', () => {
           obs.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12 });
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
 
     revealItems.forEach(item => observer.observe(item));
   } else {
+    // Fallback: show all immediately
     revealItems.forEach(item => item.classList.add('is-visible'));
   }
 
@@ -127,4 +129,19 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('[data-year]').forEach((element) => {
     element.textContent = new Date().getFullYear();
   });
+
+  // 6. Header scroll effect (optional subtle shadow)
+  const header = document.querySelector('.site-header');
+  if (header) {
+    let lastScroll = 0;
+    window.addEventListener('scroll', () => {
+      const currentScroll = window.scrollY;
+      if (currentScroll > 20) {
+        header.style.boxShadow = '0 1px 8px rgba(0,0,0,0.04)';
+      } else {
+        header.style.boxShadow = 'none';
+      }
+      lastScroll = currentScroll;
+    }, { passive: true });
+  }
 });
