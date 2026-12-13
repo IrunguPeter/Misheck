@@ -908,3 +908,14 @@ button:focus-visible,
 .footer-cta .btn:focus-visible {
   outline-color: #fff;
 }
+/* Progressive enhancement: content remains readable if scripts are blocked. */
+.no-js .focus-card,
+.no-js .tool-row,
+.no-js .milestone-cell,
+.no-js .reveal-item { opacity: 1; transform: none; }
+
+@media (max-width: 767px) {
+  .header-inner { gap: 12px; }
+  .wordmark { min-width: 0; }
+  .nav-cta { white-space: nowrap; }
+}

@@ -1,3 +1,4 @@
+document.documentElement.classList.replace('no-js', 'js');
 document.addEventListener('DOMContentLoaded', () => {
   // 1. Mobile Navigation Toggle
   const mobileBtn = document.getElementById('mobile-menu-btn');
@@ -5,6 +6,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const mobileLinks = document.querySelectorAll('.mobile-nav-link');
 
   if (mobileBtn && mobileMenu) {
+    const closeMobileMenu = () => {
+      mobileMenu.classList.add('hidden');
+      mobileBtn.setAttribute('aria-expanded', 'false');
+    };
+
     mobileBtn.addEventListener('click', () => {
       const isHidden = mobileMenu.classList.contains('hidden');
       mobileMenu.classList.toggle('hidden', !isHidden);
@@ -13,16 +19,21 @@ document.addEventListener('DOMContentLoaded', () => {
 
     mobileLinks.forEach(link => {
       link.addEventListener('click', () => {
-        mobileMenu.classList.add('hidden');
-        mobileBtn.setAttribute('aria-expanded', 'false');
+        closeMobileMenu();
       });
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !mobileMenu.classList.contains('hidden')) {
+        closeMobileMenu();
+        mobileBtn.focus();
+      }
     });
 
     // Close on outside click
     document.addEventListener('click', (e) => {
       if (!mobileMenu.contains(e.target) && !mobileBtn.contains(e.target)) {
-        mobileMenu.classList.add('hidden');
-        mobileBtn.setAttribute('aria-expanded', 'false');
+        closeMobileMenu();
       }
     });
   }
