@@ -157,16 +157,80 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // 6. Header scroll effect (subtle shadow)
   const header = document.querySelector('.site-header');
-  if (header) {
-    let lastScroll = 0;
-    window.addEventListener('scroll', () => {
-      const currentScroll = window.scrollY;
-      if (currentScroll > 20) {
-        header.style.boxShadow = '0 1px 8px rgba(0,0,0,0.04)';
+  const progressBar = document.querySelector('.scroll-progress-bar');
+  let scrollTicking = false;
+
+  const updateScrollUI = () => {
+    const currentScroll = window.scrollY;
+    if (header) {
+      header.style.boxShadow = currentScroll > 20 ? '0 1px 8px rgba(0,0,0,0.04)' : 'none';
+    }
+    if (progressBar) {
+      const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = scrollableHeight > 0 ? Math.min(currentScroll / scrollableHeight, 1) : 0;
+      progressBar.style.transform = `scaleX(${progress})`;
+    }
+    scrollTicking = false;
+  };
+
+  window.addEventListener('scroll', () => {
+    if (!scrollTicking) {
+      window.requestAnimationFrame(updateScrollUI);
+      scrollTicking = true;
+    }
+  }, { passive: true });
+  updateScrollUI();
+
+  // 7. Active navigation state: keep the current section visible in the header.
+  const sectionLinks = document.querySelectorAll('.site-nav a[href^="#"]');
+  const trackedSections = [...sectionLinks]
+    .map(link => document.querySelector(link.getAttribute('href')))
+    .filter(Boolean);
+
+  const setCurrentSection = (id) => {
+    sectionLinks.forEach(link => {
+      if (link.getAttribute('href') === `#${id}`) {
+        link.setAttribute('aria-current', 'location');
       } else {
-        header.style.boxShadow = 'none';
+        link.removeAttribute('aria-current');
       }
-      lastScroll = currentScroll;
-    }, { passive: true });
+    });
+  };
+
+  if ('IntersectionObserver' in window && trackedSections.length) {
+    const sectionObserver = new IntersectionObserver((entries) => {
+      const visibleSection = entries
+        .filter(entry => entry.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if (visibleSection) setCurrentSection(visibleSection.target.id);
+    }, { threshold: [0.15, 0.35, 0.6], rootMargin: '-20% 0px -55% 0px' });
+    trackedSections.forEach(section => sectionObserver.observe(section));
+  }
+
+  // 8. Desktop-only portrait tilt: adds depth without hijacking touch or keyboard use.
+  const heroVisual = document.querySelector('.hero-visual');
+  const portraitFrame = document.querySelector('.portrait-frame');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  if (heroVisual && portraitFrame && finePointer && !reduceMotion) {
+    let tiltFrame;
+    const resetTilt = () => {
+      cancelAnimationFrame(tiltFrame);
+      portraitFrame.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg)';
+    };
+
+    heroVisual.addEventListener('pointermove', (event) => {
+      const bounds = heroVisual.getBoundingClientRect();
+      const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+      const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+      const rotateX = Math.max(-4, Math.min(4, y * -8));
+      const rotateY = Math.max(-5, Math.min(5, x * 10));
+      cancelAnimationFrame(tiltFrame);
+      tiltFrame = requestAnimationFrame(() => {
+        portraitFrame.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+      });
+    });
+    heroVisual.addEventListener('pointerleave', resetTilt);
   }
 });
